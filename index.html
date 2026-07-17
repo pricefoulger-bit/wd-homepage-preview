@@ -107,12 +107,12 @@
   section{padding:56px 0; border-top:1.5px solid var(--hair-strong)}
   .seclabel{margin-bottom:26px}
 
-  /* inside every digest */
+  /* inside every digest — cap-tops aligned across the three columns */
   .inrow{display:grid; grid-template-columns:70px 260px 1fr; gap:24px; padding:18px 0; align-items:start}
   @media(max-width:700px){ .inrow{grid-template-columns:56px 1fr} .inrow p{grid-column:1/-1} }
-  .inrow .n{font-weight:800; font-size:32px; color:var(--blue-text); letter-spacing:-.03em; line-height:.9}
-  .inrow h3{font-weight:800; font-size:22px; letter-spacing:-.02em; text-transform:uppercase; margin:0; line-height:.95}
-  .inrow p{margin:0; font-size:14.5px; line-height:1.5}
+  .inrow .n{font-weight:800; font-size:30px; color:var(--blue-text); letter-spacing:-.03em; line-height:1}
+  .inrow h3{font-weight:800; font-size:20px; letter-spacing:-.02em; text-transform:uppercase; margin:0; line-height:1; padding-top:3px}
+  .inrow p{margin:0; font-size:14.5px; line-height:1.5; padding-top:0}
 
   /* THE BOLD MOVE — monumental 50+ */
   .fifty{position:relative; overflow:hidden}
@@ -208,7 +208,6 @@
         <input type="email" placeholder="you@email.com" aria-label="Email address" autocomplete="email">
         <button class="btn solid" type="submit">Join for free</button>
       </form>
-      <div class="proofline fade d2">Always free<span class="dot">·</span><b>56–60%</b> open rate<span class="dot">·</span>read in 5 minutes</div>
     </div>
   </header>
 
