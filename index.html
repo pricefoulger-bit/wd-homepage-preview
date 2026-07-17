@@ -229,13 +229,13 @@
         <div class="micro" style="margin-bottom:10px"><b>The reason 50,000 people open it</b></div>
         <h2>Everything happening in Winnipeg — every issue.</h2>
         <p>Not a summary. A curated, up-to-date list of 50+ things to do across the city, three times a week. It's why the Digest gets opened more than half the time it's sent.</p>
-        <div class="calfrag" role="img" aria-label="The weekend lineup: Friday, Saturday, Sunday">
+        <div class="calfrag" role="img" aria-label="In your inbox Monday, Wednesday, and Friday">
           <div class="calhead">
+            <div>Mon</div>
+            <div>Wed</div>
             <div>Fri</div>
-            <div>Sat</div>
-            <div>Sun</div>
           </div>
-          <div class="calbar"><span>Every weekend, mapped</span><small>50+ things to do · every issue</small></div>
+          <div class="calbar"><span>Three mornings a week</span><small>50+ things to do · every issue</small></div>
         </div>
         <form class="capture" onsubmit="return false" aria-label="Subscribe to get this week's events">
           <input type="email" placeholder="you@email.com" aria-label="Email address" autocomplete="email">
@@ -288,6 +288,52 @@
     </div>
   </div>
 </div>
+
+<script>
+/* Blue cursor trail — a tapered comet tail with a soft glow. Desktop pointers only; respects reduced-motion. */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (reduce || !fine) return;
+  var TRAIL = '#2f57ff';               // bright royal blue — reads on white, dark, and the black band
+  var canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70';
+  document.body.appendChild(canvas);
+  var ctx = canvas.getContext('2d');
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function size(){ canvas.width = innerWidth*DPR; canvas.height = innerHeight*DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
+  size(); addEventListener('resize', size);
+
+  var pts = [];
+  addEventListener('pointermove', function(e){
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    pts.push({x:e.clientX, y:e.clientY, life:1});
+    if (pts.length > 34) pts.shift();
+  }, {passive:true});
+
+  function loop(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    for (var i=0;i<pts.length;i++) pts[i].life -= 0.045;
+    while (pts.length && pts[0].life <= 0) pts.shift();
+    if (pts.length > 1){
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.shadowColor = TRAIL;
+      for (var j=1;j<pts.length;j++){
+        var a = pts[j].life;
+        ctx.strokeStyle = 'rgba(47,87,255,' + (a*0.9).toFixed(3) + ')';
+        ctx.lineWidth = 0.6 + a*5.5;
+        ctx.shadowBlur = a*9;
+        ctx.beginPath();
+        ctx.moveTo(pts[j-1].x, pts[j-1].y);
+        ctx.lineTo(pts[j].x, pts[j].y);
+        ctx.stroke();
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
 
 </body>
 </html>
